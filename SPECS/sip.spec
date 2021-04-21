@@ -24,8 +24,8 @@
 
 Summary: SIP - Python/C++ Bindings Generator
 Name: sip
-Version: 4.19.19
-Release: 2%{?dist}
+Version: 4.19.24
+Release: 1%{?dist}
 
 # sipgen/parser.{c.h} is GPLv3+ with exceptions (bison)
 License: GPLv2 or GPLv3 and (GPLv3+ with exceptions)
@@ -252,6 +252,10 @@ install -D -p -m644 %{SOURCE1} %{buildroot}%{rpm_macros_dir}/macros.sip
 
 
 %changelog
+* Tue Apr 13 2021 Jan Grulich <jgrulich@redhat.com> - 4.19.24-1
+- 4.19.24
+  Resolves: bz#1949080
+
 * Thu May 14 2020 Jan Grulich <jgrulich@redhat.com> - 4.19.19-2
 - Rebuild to push python3-wx-siplib into AppStream
   Resolves: bz#1774207
