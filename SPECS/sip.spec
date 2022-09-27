@@ -10,6 +10,8 @@
 %global PYINCLUDE %{_includedir}/python%{python3_version}m
 %global rpm_macros_dir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
+%global rpm_macros_dir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
+
 # trim changelog included in binary rpms
 %global _changelog_trimtime %(date +%s -d "1 year ago")
 
@@ -24,8 +26,8 @@
 
 Summary: SIP - Python/C++ Bindings Generator
 Name: sip
-Version: 4.19.24
-Release: 2%{?dist}
+Version: 4.19.25
+Release: 1%{?dist}
 
 # sipgen/parser.{c.h} is GPLv3+ with exceptions (bison)
 License: GPLv2 or GPLv3 and (GPLv3+ with exceptions)
@@ -46,6 +48,8 @@ Patch51: sip-4.18-no_rpath.patch
 #Patch52: sip-4.19.3-python3_sip_bin.patch
 # Avoid hardcoding sip.so (needed for wxpython's siplib.so)
 Patch53: sip-4.19.18-no_hardcode_sip_so.patch
+# Recognize the py_ssize_t_clean directive to avoid FTBFS with PyQt 5.15.6
+Patch54: sip-4.19.25-py_ssize_t_clean.patch
 
 # extracted from sip.h, SIP_API_MAJOR_NR SIP_API_MINOR_NR defines
 Source1: macros.sip
@@ -80,7 +84,7 @@ class library.
 
 %description %_description
 
-%if 0%{with python3}
+%if %{with python3}
 %if 0%{?no_namespace}
 %package -n python%{python3_pkgversion}-sip
 Summary: SIP - Python 3/C++ Bindings Generator
@@ -128,6 +132,7 @@ This is the Python 3 build of wx-siplib.
 %patch50 -p1 -b .no_strip
 %patch51 -p1 -b .no_rpath
 %patch53 -p1 -b .no_sip_so
+%patch54 -p1 -b .py_ssize_t_clean
 
 %build
 sed -i -e 's|target = siplib|target = sip|g' siplib/siplib.sbf
@@ -252,6 +257,10 @@ install -D -p -m644 %{SOURCE1} %{buildroot}%{rpm_macros_dir}/macros.sip
 
 
 %changelog
+* Mon Apr 04 2022 Jan Grulich <jgrulich@redhat.com> - 4.19.25-1
+- 4.19.25 + sync with Fedora
+  Resolves: bz#2071606
+
 * Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 4.19.24-2
 - Rebuild (binutils)
   Resolves: bz#1949080
