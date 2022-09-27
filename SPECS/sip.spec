@@ -39,8 +39,8 @@
 
 Summary: SIP - Python/C++ Bindings Generator
 Name: sip
-Version: 4.19.24
-Release: 6%{?dist}
+Version: 4.19.25
+Release: 1%{?dist}
 
 # sipgen/parser.{c.h} is GPLv3+ with exceptions (bison)
 License: GPLv2 or GPLv3 and (GPLv3+ with exceptions)
@@ -61,6 +61,8 @@ Patch51: sip-4.18-no_rpath.patch
 #Patch52: sip-4.19.3-python3_sip_bin.patch
 # Avoid hardcoding sip.so (needed for wxpython's siplib.so)
 Patch53: sip-4.19.18-no_hardcode_sip_so.patch
+# Recognize the py_ssize_t_clean directive to avoid FTBFS with PyQt 5.15.6
+Patch54: sip-4.19.25-py_ssize_t_clean.patch
 
 # extracted from sip.h, SIP_API_MAJOR_NR SIP_API_MINOR_NR defines
 Source1: macros.sip
@@ -207,7 +209,7 @@ This is the Python 3 build of wx-siplib.
 %patch50 -p1 -b .no_strip
 %patch51 -p1 -b .no_rpath
 %patch53 -p1 -b .no_sip_so
-
+%patch54 -p1 -b .py_ssize_t_clean
 
 %build
 %if %{with python2}
@@ -453,6 +455,10 @@ popd
 
 
 %changelog
+* Mon Apr 04 2022 Jan Grulich <jgrulich@redhat.com> - 4.19.25-1
+- 4.19.25 + sync with Fedora
+  Resolves: bz#2071605
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 4.19.24-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
